@@ -3,6 +3,7 @@ from typing import List, Optional, Literal, Dict, Any, Union
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, EmailStr
+from pydantic import Field
 
 from crm_adapter import (
     record_call_start,
@@ -51,7 +52,7 @@ class CallStartPayload(BaseModel):
     account_name: Optional[str] = None
     contact: Optional[ContactInfo] = None
     invoices: List[InvoiceInfo] = []
-    metadata: Dict[str, Any] = {}
+    metadata: Dict[str, Any] = Field(default_factory=dict)
 
 
 @app.post("/vapi/call-start")
@@ -95,7 +96,7 @@ class CallResultPayload(BaseModel):
         "dispute",
         "needs_invoice_resent",
         "callback_requested",
-        "refused_to_pay",
+        "refused",
         "other",
     ]
 
